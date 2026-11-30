@@ -1,4 +1,4 @@
-model,train_group,seed,test_population,class,n_test,auroc,average_precision
+model,train_group,seed,test_population,class,n_test,auroc,ap
 improved_logreg_female,female,0,all,NORM,3979,0.7504882976418277,0.6846607301961765
 improved_logreg_female,female,0,all,MI,3979,0.754195095784917,0.4642673564535243
 improved_logreg_female,female,0,all,STTC,3979,0.6904301365688801,0.4188165873458478

@@ -1,4 +1,4 @@
-train_group,test_population,macro_auroc_mean,macro_auroc_std,female_or_group_ap_mean,average_precision_std
+train_group,test_population,macro_auroc_mean,macro_auroc_std,macro_average_precision_mean,macro_average_precision_std
 all,all,0.7650084657321189,0.0,0.5431054378606996,0.0
 all,female,0.762668069056733,0.0,0.5426648334527442,0.0
 all,male,0.7681259696028495,0.0,0.5447201859170857,0.0

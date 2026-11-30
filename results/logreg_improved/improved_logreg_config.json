@@ -3,7 +3,7 @@
   "loss": "binary cross-entropy (log loss), L2 penalty, one classifier per class",
   "solver": "liblinear",
   "optimizer": "none (convex solver, no gradient training loop)",
-  "feature_method": "mean of consecutive 10 samples per lead",
+  "feature_method": "mean, sd, min, max, and rms for each of the 12 ECG leads",
   "input_features": 60,
   "sampling_rate_hz": 100,
   "train_folds": [

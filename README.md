@@ -117,13 +117,13 @@ On **Colab**, zip `records100/` and upload it to `MyDrive/6600_project/records10
 | [`01_data_cleaning`](notebooks/01_data_cleaning.ipynb) | age filter, superclass labels, splits, cohort EDA | `data/ptbxl_model.pkl`, `figures/*.png` | CPU, seconds |
 | [`02_eda_signals`](notebooks/02_eda_signals.ipynb) | signal-level EDA | `figures/*.png` | CPU, minutes |
 | [`03_cnn_baseline`](notebooks/03_cnn_baseline.ipynb) | CNN × {female, male, all} × 3 seeds | `results/cnn_*` (committed copy in `cnn_results/`), `figures/cnn_figures/` | T4: ~2 min per run, ~20 min total |
-| [`04_logistic_baseline`](notebooks/04_logistic_baseline.ipynb) | raw-feature logistic regression | `results/logreg/` | CPU, minutes |
+| [`04_logistic_baseline`](notebooks/04_logistic_baseline.ipynb) | raw-feature logistic regression | `results/logreg/` | CPU, ~hour |
 | [`05_hubert_transfer_mean`](notebooks/05_hubert_transfer_mean.ipynb) | HuBERT-ECG frozen / pooled / fine-tuned, comparison vs CNN | `hubert_results/`, `figures/hubert_figures/` | T4: ~32 s/epoch fine-tuned (3 seeds × up to 20 epochs); downloads weights from Hugging Face |
 | [`06_improving_logistic_baseline`](notebooks/06_improving_logistic_baseline.ipynb) | lead-statistics logistic regression | `results/logreg_improved/` | CPU, minutes |
 
 Notebooks 03–06 call notebook 01 automatically if `ptbxl_model.pkl` is missing. Training runs skip any (model, seed) whose outputs already exist, so an interrupted Colab session resumes where it stopped. Every run's settings are saved next to its predictions (`*_config.json`).
 
-**Cheaper full-data paths:** in notebook 03, set `CONFIG["seeds"] = [0]` and `CONFIG["train_groups"] = ["all"]` for a single ~2 min run. In notebook 05, the frozen variants train a linear head on cached embeddings in seconds once embeddings are computed; fine-tuning is the expensive part.
+**Cheaper full-data paths:** in notebook 03, set `CONFIG["seeds"] = [0]` and `CONFIG["train_groups"] = ["all"]` for a single ~2 min run. In notebook 04, set `CONFIG["seeds"] = [0] for faster total run. In notebook 05, the frozen variants train a linear head on cached embeddings in seconds once embeddings are computed; fine-tuning is the expensive part.
 
 ---
 

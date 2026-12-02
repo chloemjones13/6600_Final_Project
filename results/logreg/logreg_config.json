@@ -34,6 +34,11 @@
     "male",
     "all"
   ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
   "match_size": false,
   "C_values": [
     0.1,

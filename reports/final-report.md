@@ -64,12 +64,12 @@ Fixed before any model was trained, and identical for every model in this report
 
 ## 4. Models
 
-| Model | Stage | Input | Notebook |
-|---|---|---|---|
-| Logistic regression, raw time points | CI2 floor | 1,200 features (each lead downsampled to 100 points) | [`04_logistic_baseline`](../notebooks/04_logistic_baseline.ipynb) |
-| Logistic regression, lead statistics | CI3 baseline improvement | 60 features (mean, std, min, max, RMS per lead) | [`06_improving_logistic_baseline`](../notebooks/06_improving_logistic_baseline.ipynb) |
-| **1D ResNet CNN** | **CI2 baseline** | raw 12 × 1,000 signal, per-lead z-score from the model's own training records | [`03_cnn_baseline`](../notebooks/03_cnn_baseline.ipynb) |
-| **HuBERT-ECG SMALL, frozen and fine-tuned** | **CI3 extension** | authors' preprocessing: 0.05–47 Hz bandpass → 500 Hz → per-lead min-max to [−1, 1] → two 5 s windows | [`05_hubert_transfer_mean`](../notebooks/05_hubert_transfer_mean.ipynb) |
+| Model  | Input | Notebook |
+|---|---|---|
+| Logistic regression, raw time points | 1,200 features (each lead downsampled to 100 points) | [`04_logistic_baseline`](../notebooks/04_logistic_baseline.ipynb) |
+| Logistic regression, lead statistics | 60 features (mean, std, min, max, RMS per lead) | [`06_improving_logistic_baseline`](../notebooks/06_improving_logistic_baseline.ipynb) |
+| **1D ResNet CNN** | raw 12 × 1,000 signal, per-lead z-score from the model's own training records | [`03_cnn_baseline`](../notebooks/03_cnn_baseline.ipynb) |
+| **HuBERT-ECG SMALL, frozen and fine-tuned** | authors' preprocessing: 0.05–47 Hz bandpass → 500 Hz → per-lead min-max to [−1, 1] → two 5 s windows | [`05_hubert_transfer_mean`](../notebooks/05_hubert_transfer_mean.ipynb) |
 
 **CNN (Check-in 2).** ResNet-style 1D CNN, ~1.2M parameters: a stride-2 stem, four residual blocks (64 → 256 channels), global average pooling, five sigmoid outputs. Unweighted BCE, AdamW (lr 1e-3), ReduceLROnPlateau, early stopping (patience 7). Trained three ways with the architecture fixed: `cnn_female`, `cnn_male`, `cnn_all`. Architecture in [`src/cnn.py`](../src/cnn.py).
 
